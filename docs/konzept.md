@@ -33,11 +33,12 @@ Stand: 22. Dezember 2026. Zusammenfassung der Vorabklärungen im Chat mit Claude
 `app/index.html`:
 
 - Drei Schritte: Angaben, Scannen, Prüfen, danach Bestätigung mit Bestellnummer.
-- Scannen per Foto des Etiketts (`<input type="file" capture>`), Erkennung mit `BarcodeDetector` oder ZXing als Fallback. Nummer eintippen als Alternative. Beispielcodes zum Testen ohne Etikett.
+- Scannen mit der Live-Kamera. Erkennung mit `BarcodeDetector` oder ZXing als Fallback. Foto des Etiketts und Nummer eintippen als Alternativen.
 - Liste mit Grössen- und Mengenänderung, Total, Hinweis «Rechnung folgt».
-- Import der echten Artikelliste per Einfügen aus Excel (Barcode, Artikel, Grösse, Preis).
-- Entwurf in `localStorage` (Liste und Schritt, Personalien noch nicht bei jeder Eingabe).
-- Absenden wird nur simuliert, Text kann kopiert werden.
+- Jede Eingabe wird sofort auf dem Gerät gespeichert, die App läuft nach dem ersten Laden offline.
+- Bestell-ID (UUID) vom Gerät, daraus eine sechsstellige Bestellnummer wie `K7M-4QX` ohne leicht verwechselbare Zeichen.
+- Warteschlange für das Senden ist eingebaut. Solange der Server fehlt, läuft die App als Testversion und versendet nichts.
+- Artikelliste in `app/katalog.json`, vorbereitet mit `app/katalog.html`. Mitglieder können sie nicht ändern.
 
 Bekannte Lücken: siehe `docs/roadmap.md`.
 
