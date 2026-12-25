@@ -23,9 +23,15 @@ Ausführlicher Hintergrund und alle bisherigen Entscheide: `docs/konzept.md`. Of
 
 ## Architektur
 
-- `app/` – Frontend, eine statische HTML-Datei ohne Build-Schritt (Vanilla JS, Inline-CSS). Bleibt bewusst einfach, damit die Website-Betreuung sie per FTP hochladen kann.
+- `app/` – Frontend, statische Dateien ohne Build-Schritt (Vanilla JS, Inline-CSS). Bleibt bewusst einfach, damit die Website-Betreuung den Ordner per FTP hochladen kann.
+  - `index.html` – die Bestell-App. Einstellungen stehen oben im Skript in `CONFIG`.
+  - `katalog.json` – Artikelliste, zentral für alle Geräte.
+  - `katalog.html` – Hilfsseite für Organisatoren: prüft die Händlerliste aus Excel und erzeugt `katalog.json`. Ändert selbst nichts an der App.
+  - `sw.js` – Offline-Speicher. Nach einer Änderung in `vendor/` dort `VERSION` erhöhen.
+  - `vendor/` – Schriften und Barcode-Leser (ZXing), lokal ausgeliefert.
 - `server/` – geplant: `bestellung.php` auf dem bestehenden WordPress-Hosting des Vereins. Nimmt Bestellungen als JSON entgegen, schreibt mit `flock` in eine CSV-Datei ausserhalb des Webroots, ist idempotent über die Bestell-ID und schickt den Organisatoren eine Mail.
-- Artikelkatalog: Liste vom Händler mit Barcode, Artikel, Grösse, Preis. Im Prototyp als Beispieldaten im Code (Codes mit Präfix `20`, gültige EAN-13-Prüfziffer) plus Import per Einfügen aus Excel.
+- Artikelkatalog: Liste vom Händler mit Barcode, Artikel, Grösse, Preis. Bis die echte Liste da ist, enthält `katalog.json` Beispieldaten (`"demo": true`, Codes mit Präfix `20`, gültige EAN-13-Prüfziffer).
+- Warteschlange: Jede nicht bestätigte Bestellung liegt unter eigenem Schlüssel (`vb-senden-<ID>`) in `localStorage`. Format und erwartete Antworten: `server/README.md`.
 - Ohne konfigurierten Server-Endpunkt läuft die App im Demo-Modus: Absenden wird nur simuliert. So funktioniert sie auch auf GitHub Pages.
 
 ## Testen auf dem Smartphone
