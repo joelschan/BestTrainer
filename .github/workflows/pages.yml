@@ -21,7 +21,11 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      # Das Repo nutzt SHA-256-Commits, damit kommt actions/checkout nicht zurecht.
+      # Ein normales git clone erkennt das Format selbst.
+      - name: Repo holen
+        run: |
+          git clone --depth 1 --branch "${GITHUB_REF_NAME}" "https://github.com/${GITHUB_REPOSITORY}.git" .
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
